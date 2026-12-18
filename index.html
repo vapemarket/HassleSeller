@@ -1,0 +1,93 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10170f">
+<title>HASSLE ONLINE</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+<div class="lights">✦ 🔴 🟢 🟡 🔴 🟢 ✦</div>
+<span class="season">❄ ЗИМНИЙ МАРКЕТ · HASSLE ONLINE</span>
+<h1>HASSLE <em>ONLINE</em></h1>
+<p>Твой личный рынок, склад и торговый капитал</p>
+</header>
+<main>
+<section class="balance">
+<small>❄ ТВОЙ БАЛАНС</small>
+<strong id="balance">0 ₽</strong>
+<div class="actions">
+<button id="incomeOpen">＋ Пополнить</button>
+<button class="secondary" id="expenseOpen">－ Расход</button>
+</div>
+</section>
+<section class="stats">
+<div><small>Мои товары</small><b id="ownedCount">0</b></div>
+<div><small>Вложено</small><b id="invested">0 ₽</b></div>
+<div><small>Прибыль</small><b id="profit">0 ₽</b></div>
+<div><small>Каталог</small><b id="catalogCount">0</b></div>
+</section>
+<nav>
+<button class="active" data-page="market">🎁 Маркетплейс</button>
+<button data-page="inventory">📦 Мои товары</button>
+<button data-page="history">📜 История</button>
+<button data-page="analytics">📊 Аналитика</button>
+</nav>
+<section id="page-market" class="page active">
+<div class="heading">
+<h2>Маркетплейс ✧</h2>
+<button id="addProductOpen">＋ Товар</button>
+</div>
+<input id="search" class="search" placeholder="⌕ Найти кейс или предмет...">
+<div class="filters">
+<button class="active" data-category="all">Все</button>
+<button data-category="Кейсы">Кейсы</button>
+<button data-category="Предметы">Предметы</button>
+<button data-category="Другое">Другое</button>
+</div>
+<div id="marketGrid" class="grid"></div>
+<p class="hint">Цены-ориентиры рассчитываются по твоим собственным записям о покупках и продажах.</p>
+</section>
+<section id="page-inventory" class="page">
+<h2>📦 Мои товары</h2>
+<input id="inventorySearch" class="search" placeholder="Поиск по складу...">
+<div id="inventoryList"></div>
+</section>
+<section id="page-history" class="page">
+<h2>📜 История операций</h2>
+<div class="filters">
+<button class="active" data-filter="all">Всё</button>
+<button data-filter="buy">Покупки</button>
+<button data-filter="sell">Продажи</button>
+<button data-filter="money">Баланс</button>
+</div>
+<div id="historyList"></div>
+</section>
+<section id="page-analytics" class="page">
+<h2>📊 Аналитика</h2>
+<div class="stats">
+<div><small>Прибыль от перепродаж</small><b id="aProfit">0 ₽</b></div>
+<div><small>Пополнения</small><b id="aIncome">0 ₽</b></div>
+<div><small>Расходы</small><b id="aExpense">0 ₽</b></div>
+<div><small>Средняя маржа</small><b id="aMargin">0%</b></div>
+</div>
+<div class="balance">
+<small>ПОДСКАЗКА</small>
+<p>Открой карточку товара: увидишь среднюю закупку, среднюю продажу и ориентир цены на основе твоей истории.</p>
+</div>
+</section>
+</main>
+<div id="modal" class="modal">
+<div class="dialog">
+<button id="closeModal" class="close">×</button>
+<div id="modalContent"></div>
+</div>
+</div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
